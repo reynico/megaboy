@@ -712,13 +712,15 @@ static void handle_cmd(void) {
     }
 }
 
+static void out_high(uint pin) {
+    gpio_init(pin);
+    gpio_put(pin, 1);
+    gpio_set_dir(pin, GPIO_OUT);
+}
+
 static void gb_init(void) {
-    gpio_init(GB_SCK);
-    gpio_set_dir(GB_SCK, GPIO_OUT);
-    gpio_put(GB_SCK, 1);
-    gpio_init(GB_OUT);
-    gpio_set_dir(GB_OUT, GPIO_OUT);
-    gpio_put(GB_OUT, 1);
+    out_high(GB_SCK);
+    out_high(GB_OUT);
     gpio_init(GB_IN);
     gpio_set_dir(GB_IN, GPIO_IN);
     gpio_pull_up(GB_IN);
@@ -734,9 +736,7 @@ static void rtc_init(void) {
 }
 
 int main(void) {
-    gpio_init(ECU_TX_PIN);
-    gpio_set_dir(ECU_TX_PIN, GPIO_OUT);
-    gpio_put(ECU_TX_PIN, 1);
+    out_high(ECU_TX_PIN);
     stdio_init_all();
     log_init();
     gb_init();
